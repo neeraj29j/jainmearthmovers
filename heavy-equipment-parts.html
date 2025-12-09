@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TitanParts - Heavy Equipment & Earthmover Parts Supplier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23333" width="1200" height="600"/><path fill="%23444" d="M0 300L100 350L200 300L300 350L400 300L500 350L600 300L700 350L800 300L900 350L1000 300L1100 350L1200 300V600H0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #f39c12;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #1a1a2e;
+        }
+
+        .products {
+            background: #f4f4f4;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        .product-card h3 {
+            margin-bottom: 1rem;
+            color: #16213e;
+        }
+
+        .features {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #16213e;
+        }
+
+        .about {
+            background: #16213e;
+            color: white;
+        }
+
+        .about h2 {
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .contact {
+            background: #f4f4f4;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            text-align: left;
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-content {
+            display: inline-block;
+            padding: 0.75rem 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user .message-content {
+            background: #f39c12;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input-area {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input:focus {
+            border-color: #f39c12;
+        }
+
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .chat-option-btn {
+            padding: 0.75rem;
+            background: white;
+            border: 2px solid #f39c12;
+            color: #f39c12;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .chat-option-btn:hover {
+            background: #f39c12;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .chatbot-window {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚙️ TitanParts</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Heavy Equipment Parts You Can Trust</h1>
+            <p>Premium quality parts for earthmovers, excavators, and heavy machinery</p>
+            <a href="#contact" class="btn">Get a Quote</a>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Our Product Range</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-icon">🚜</div>
+                <h3>Excavator Parts</h3>
+                <p>Buckets, arms, hydraulic cylinders, and undercarriage components for all major excavator brands.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🏗️</div>
+                <h3>Bulldozer Components</h3>
+                <p>Blades, tracks, rollers, and drive train parts for dozers of all sizes and applications.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">⚙️</div>
+                <h3>Engine Parts</h3>
+                <p>Filters, pistons, gaskets, and complete engine rebuild kits for diesel and gas engines.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🔧</div>
+                <h3>Hydraulic Systems</h3>
+                <p>Pumps, valves, hoses, and cylinders for hydraulic systems across all equipment types.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🛞</div>
+                <h3>Undercarriage</h3>
+                <p>Track chains, sprockets, idlers, and rollers designed for maximum durability and performance.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🔩</div>
+                <h3>Wear Parts</h3>
+                <p>Cutting edges, teeth, adapters, and other high-wear components built to last.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Why Choose TitanParts?</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <h3>OEM Quality</h3>
+                <p>All parts meet or exceed original equipment manufacturer specifications</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Shipping</h3>
+                <p>Express delivery available with same-day dispatch on stock items</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h3>Competitive Pricing</h3>
+                <p>Best prices in the industry with volume discounts available</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📞</div>
+                <h3>Expert Support</h3>
+                <p>Technical assistance from experienced heavy equipment specialists</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About TitanParts</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">With over 25 years of experience in the heavy equipment industry, TitanParts has become the trusted supplier for construction companies, mining operations, and equipment dealers across the country. We stock over 50,000 parts and serve thousands of satisfied customers.</p>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">25+</div>
+                <p>Years in Business</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">50K+</div>
+                <p>Parts in Stock</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">5000+</div>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">24/7</div>
+                <p>Support Available</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>1234 Industrial Drive<br>Equipment City, ST 12345</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p>Sales: (555) 123-4567<br>Support: (555) 123-4568</p>
+            </div>
+            <div class="contact-item">
+                <h3>✉️ Email</h3>
+                <p>sales@titanparts.com<br>support@titanparts.com</p>
+            </div>
+            <div class="contact-item">
+                <h3>🕐 Hours</h3>
+                <p>Mon-Fri: 7AM - 6PM<br>Sat: 8AM - 4PM</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 TitanParts Heavy Equipment Supply. All rights reserved.</p>
+        <p>Serving the heavy equipment industry with quality parts and exceptional service.</p>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" onclick="toggleChat()">💬</button>
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <h3>TitanParts Support</h3>
+                <button class="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatMessages"></div>
+            <div class="chatbot-input-area">
+                <input type="text" class="chatbot-input" id="chatInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Chatbot functionality
+        let chatState = 'greeting';
+        let userData = {};
+
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('active');
+            
+            if (chatWindow.classList.contains('active') && document.getElementById('chatMessages').children.length === 0) {
+                initializeChat();
+            }
+        }
+
+        function initializeChat() {
+            addBotMessage("Hello! 👋 Welcome to TitanParts. I'm here to help you find the right heavy equipment parts.");
+            setTimeout(() => {
+                addBotMessage("How can I assist you today?");
+                showOptions([
+                    'Request a Quote',
+                    'Find Parts',
+                    'Technical Support',
+                    'Speak with Sales'
+                ]);
+            }, 800);
+        }
+
+        function addBotMessage(text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showOptions(options) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'message bot';
+            
+            let optionsHTML = '<div class="message-content"><div class="chat-options">';
+            options.forEach(option => {
+                optionsHTML += `<button class="chat-option-btn" onclick="handleOption('${option}')">${option}</button>`;
+            });
+            optionsHTML += '</div></div>';
+            
+            optionsDiv.innerHTML = optionsHTML;
+            messagesDiv.appendChild(optionsDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleOption(option) {
+            addUserMessage(option);
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            const buttons = messagesDiv.querySelectorAll('.chat-option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            setTimeout(() => {
+                if (option === 'Request a Quote' || option === 'Speak with Sales') {
+                    chatState = 'get_name';
+                    addBotMessage("Great! I'll need a few details to connect you with our team.");
+                    setTimeout(() => {
+                        addBotMessage("What's your name?");
+                    }, 800);
+                } else if (option === 'Find Parts') {
+                    addBotMessage("I can help you locate parts. What equipment are you looking for parts for?");
+                    chatState = 'parts_inquiry';
+                } else if (option === 'Technical Support') {
+                    chatState = 'get_name';
+                    addBotMessage("I'll connect you with our technical team.");
+                    setTimeout(() => {
+                        addBotMessage("First, may I have your name?");
+                    }, 800);
+                }
+            }, 500);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addUserMessage(message);
+            input.value = '';
+            
+            setTimeout(() => {
+                processMessage(message);
+            }, 500);
+        }
+
+        function processMessage(message) {
+            switch(chatState) {
+                case 'get_name':
+                    userData.name = message;
+                    chatState = 'get_company';
+                    addBotMessage(`Nice to meet you, ${userData.name}! What company do you represent?`);
+                    break;
+                    
+                case 'get_company':
+                    userData.company = message;
+                    chatState = 'get_email';
+                    addBotMessage("Great! What's the best email address to reach you?");
+                    break;
+                    
+                case 'get_email':
+                    userData.email = message;
+                    chatState = 'get_phone';
+                    addBotMessage("And your phone number?");
+                    break;
+                    
+                case 'get_phone':
+                    userData.phone = message;
+                    chatState = 'complete';
+                    addBotMessage(`Perfect! Here's what I have:<br><br>
+                        <strong>Name:</strong> ${userData.name}<br>
+                        <strong>Company:</strong> ${userData.company}<br>
+                        <strong>Email:</strong> ${userData.email}<br>
+                        <strong>Phone:</strong> ${userData.phone}`);
+                    setTimeout(() => {
+                        addBotMessage("Our team will contact you within 24 hours. Is there anything else you'd like to know?");
+                        showOptions(['Browse Products', 'Check Hours', 'Start Over']);
+                    }, 1500);
+                    break;
+                    
+                case 'parts_inquiry':
+                    addBotMessage(`Looking for parts for ${message}. Our catalog includes thousands of OEM-quality parts.`);
+                    setTimeout(() => {
+                        addBotMessage("Would you like me to collect your information so our parts specialist can help you find exactly what you need?");
+                        showOptions(['Yes, get me a quote', 'No, just browsing']);
+                    }, 1000);
+                    chatState = 'greeting';
+                    break;
+                    
+                default:
+                    if (message.toLowerCase().includes('hour')) {
+                        addBotMessage("We're open Monday-Friday 7AM-6PM and Saturday 8AM-4PM. Closed Sundays.");
+                    } else if (message.toLowerCase().includes('price') || message.toLowerCase().includes('cost')) {
+                        addBotMessage("Pricing varies by part and quantity. I can connect you with sales for a custom quote. Would you like me to collect your contact information?");
+                        showOptions(['Yes please', 'Not right now']);
+                    } else {
+                        addBotMessage("I can help you with quotes, finding parts, or technical support. What would you like to do?");
+                        showOptions(['Request a Quote', 'Find Parts', 'Technical Support']);
+                    }
+            }
+        }
+
+        // Handle option clicks after user provides info
+        window.handleOption = function(option) {
+            addUserMessage(option);
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            const buttons = messagesDiv.querySelectorAll('.chat-option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            setTimeout(() => {
+                if (option === 'Yes, get me a quote' || option === 'Yes please') {
+                    chatState = 'get_name';
+                    addBotMessage("Perfect! Let me get your contact information.");
+                    setTimeout(() => {
+                        addBotMessage("What's your name?");
+                    }, 800);
+                } else if (option === 'Browse Products') {
+                    addBotMessage("You can view our full product range on this page. Scroll up to see all categories!");
+                } else if (option === 'Check Hours') {
+                    addBotMessage("We're open Monday-Friday 7AM-6PM and Saturday 8AM-4PM. Closed Sundays.");
+                } else if (option === 'Start Over') {
+                    chatState = 'greeting';
+                    userData = {};
+                    addBotMessage("How can I help you today?");
+                    showOptions(['Request a Quote', 'Find Parts', 'Technical Support', 'Speak with Sales']);
+                } else if (option === 'No, just browsing' || option === 'Not right now') {
+                    addBotMessage("No problem! Feel free to browse our products. I'm here if you need anything!");
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
